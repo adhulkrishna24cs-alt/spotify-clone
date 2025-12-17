@@ -1,0 +1,25 @@
+# docker-compose.yml - Placeholder for Docker setup
+version: '3.8'
+
+services:
+  php:
+    image: php:8.1-apache
+    volumes:
+      - ./backend:/var/www/html
+    ports:
+      - "8000:80"
+
+  mongodb:
+    image: mongo
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    networks:
+      - spotify-network
+
+networks:
+  spotify-network:
+    driver: bridge
